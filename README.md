@@ -21,7 +21,7 @@ Bấm đúp file cần dùng:
 
 Đăng nhập DesktopApp: `admin` / `123456` (database mới). Trang web: http://127.0.0.1:8080
 
-Hướng dẫn từng bước và xử lý lỗi: [docs/HUONG_DAN_CHAY.md](docs/HUONG_DAN_CHAY.md). Cách hệ thống hoạt động: [docs/CACH_HOAT_DONG.md](docs/CACH_HOAT_DONG.md). Đưa dự án lên GitHub: [docs/DUA_LEN_GITHUB.md](docs/DUA_LEN_GITHUB.md).
+Hướng dẫn từng bước và xử lý lỗi: [docs/HUONG_DAN_CHAY.md](docs/HUONG_DAN_CHAY.md). Cách hệ thống hoạt động: [docs/CACH_HOAT_DONG.md](docs/CACH_HOAT_DONG.md).
 
 ## Cấu trúc thư mục
 

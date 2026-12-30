@@ -6,13 +6,15 @@ namespace SmartParking.LocalServer.Core;
 /// <summary>Các hàm SQLite mỏng; tham số được đánh số $1, $2, ... để không bao giờ nối chuỗi SQL.</summary>
 public static class Sql
 {
-    public static SqliteConnection Open(string path, bool readOnly = false)
+    /// <param name="pooling">Đặt false khi sắp xóa hoặc đổi tên file: kết nối trong pool vẫn giữ file sau Dispose, và Windows không cho xóa.</param>
+    public static SqliteConnection Open(string path, bool readOnly = false, bool pooling = true)
     {
         var connection = new SqliteConnection(new SqliteConnectionStringBuilder
         {
             DataSource = path,
             Mode = readOnly ? SqliteOpenMode.ReadOnly : SqliteOpenMode.ReadWriteCreate,
             ForeignKeys = true,
+            Pooling = pooling,
             DefaultTimeout = 5
         }.ToString());
         connection.Open();

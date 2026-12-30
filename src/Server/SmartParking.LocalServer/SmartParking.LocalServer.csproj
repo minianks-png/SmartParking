@@ -18,7 +18,7 @@
   <ItemGroup>
     <!-- Cùng phiên bản với EF Core Sqlite mà DesktopApp đang dùng. -->
     <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.9" />
-    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.11" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.14" />
   </ItemGroup>
 
   <ItemGroup>

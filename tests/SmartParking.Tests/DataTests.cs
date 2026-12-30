@@ -90,7 +90,7 @@ static class DataTests
             Check.True(reader.ReadToEnd() is var xml && xml.Contains("30A-111") && xml.Contains("Chờ thu"), "File Excel có dữ liệu");
 
         string? copy = DailyBackup.Run(path);
-        using (var c = Sql.Open(copy!, readOnly: true)) Check.Equal(2L, (long)c.Scalar("SELECT COUNT(*) FROM ParkingSessions")!, "Bản sao lưu đọc được");
+        using (var c = Sql.Open(copy!, readOnly: true, pooling: false)) Check.Equal(2L, (long)c.Scalar("SELECT COUNT(*) FROM ParkingSessions")!, "Bản sao lưu đọc được");
         Check.True(DailyBackup.Run(path) == null, "Mỗi ngày chỉ sao lưu một lần");
         for (int i = 1; i <= 9; i++) File.Copy(copy!, copy!.Replace(today, $"2020-01-0{i}"));
         File.Delete(copy!);

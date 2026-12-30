@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>..\..\Shared\SmartParking.Ui\Icons\IotSimulator.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SmartParking.GateClient\SmartParking.GateClient.csproj" />
+  </ItemGroup>
+
+
+  <!-- Bộ màu, kiểu nút và hình xe dùng chung cho các app WPF. -->
+  <ItemGroup>
+    <Page Include="..\..\Shared\SmartParking.Ui\*.xaml" Link="Styles\%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\..\Shared\SmartParking.Ui\Icons\IotSimulator.ico" Link="Assets\IotSimulator.ico" />
+  </ItemGroup>
+
+</Project>

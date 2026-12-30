@@ -1,0 +1,33 @@
+
+# SmartParking - Build files
+**/bin/
+**/obj/
+.vs/
+**/publish/
+
+# Local database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local configuration
+*.user
+*.suo
+*.log
+.env
+.env.local
+secrets.json
+
+# Local server / credentials / generated data
+**/*.sqlite3
+**/*.sqlite3-wal
+**/*.sqlite3-shm
+client_connection.bat
+lan_access.json
+
+# File sinh ra khi chay
+data/*
+!data/.gitkeep
+TestResults/

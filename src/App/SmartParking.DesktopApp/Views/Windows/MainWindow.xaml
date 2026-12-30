@@ -1,0 +1,270 @@
+<Window x:Class="SmartParking.DesktopApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Smart Parking - Đăng nhập"
+        Icon="/Assets/SmartParking.ico"
+        Width="1080"
+        Height="680"
+        MinWidth="940"
+        MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA"
+        PreviewKeyDown="Window_PreviewKey"
+        PreviewKeyUp="Window_PreviewKey"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType">
+
+    <Window.Resources>
+        <!-- Khung ô nhập: viền đổi màu khi đang gõ -->
+        <Style x:Key="LoginFieldStyle" TargetType="Border">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D5DBE5"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="CornerRadius" Value="11"/>
+            <Style.Triggers>
+                <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}"/>
+                    <Setter Property="Background" Value="#FAFAFF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="LoginLabelStyle" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe UI"/>
+            <Setter Property="Foreground" Value="#344054"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,7"/>
+        </Style>
+        <!-- Nút chữ "Hiện / Ẩn" trong ô mật khẩu -->
+        <Style x:Key="RevealToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Face" Background="Transparent" CornerRadius="8" Margin="5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Face" Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Face" Property="Background" Value="{StaticResource PrimaryLightBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.12*"/>
+            <ColumnDefinition Width="0.88*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================================================== -->
+        <!-- BÊN TRÁI: GIỚI THIỆU + BÃI XE NHÌN TỪ TRÊN -->
+        <!-- ===================================================== -->
+        <Border Grid.Column="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0D1628" Offset="0"/>
+                    <GradientStop Color="#101A30" Offset="0.62"/>
+                    <GradientStop Color="#24245F" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid Margin="52,40,52,40">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Horizontal">
+                    <Image Source="/Assets/Logo.png" Width="60" Height="60"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <StackPanel VerticalAlignment="Center" Margin="16,0,0,0">
+                        <TextBlock Text="Smart Parking" Foreground="White" FontSize="19" FontWeight="SemiBold"/>
+                        <TextBlock Text="Hệ thống quản lý bãi đỗ xe" Foreground="#A3B1C8" FontSize="13" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="0,30,0,24">
+                    <TextBlock Text="Quản lý bãi xe&#x0a;đơn giản và rõ ràng."
+                               Foreground="White" FontSize="35" FontWeight="SemiBold"
+                               LineHeight="45" LineStackingStrategy="BlockLineHeight"/>
+                    <TextBlock Text="Theo dõi chỗ đỗ, lượt xe, thanh toán và doanh thu trong một hệ thống duy nhất."
+                               Foreground="#A3B1C8" FontSize="14" TextWrapping="Wrap" LineHeight="22"
+                               MaxWidth="440" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                </StackPanel>
+
+                <!-- Hình minh họa, không phải số liệu thật -->
+                <Viewbox Grid.Row="2" MaxWidth="500" MaxHeight="300"
+                         HorizontalAlignment="Left" VerticalAlignment="Top"
+                         IsHitTestVisible="False" AutomationProperties.Name="Hình minh họa bãi đỗ xe">
+                    <Canvas x:Name="LotScene" Width="460" Height="272" ClipToBounds="True">
+                      <Rectangle Width="460" Height="272" RadiusX="18" RadiusY="18" Fill="#152138"/>
+                      <!-- Khu ô tô -->
+                      <Rectangle Canvas.Left="19" Canvas.Top="14" Width="2" Height="104" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="124" Canvas.Top="14" Width="2" Height="104" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="229" Canvas.Top="14" Width="2" Height="104" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="334" Canvas.Top="14" Width="2" Height="104" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="439" Canvas.Top="14" Width="2" Height="104" Fill="#3A4967"/>
+                      <ContentControl Template="{StaticResource CarView}" Foreground="#6D63F5" Width="50" Height="92" Canvas.Left="48" Canvas.Top="20" Focusable="False"/>
+                      <ContentControl Template="{StaticResource CarView}" Foreground="#E2E8F0" Width="50" Height="92" Canvas.Left="153" Canvas.Top="20" Focusable="False"/>
+                      <Border Canvas.Left="238" Canvas.Top="18" Width="89" Height="96" CornerRadius="10" Background="#163B38" BorderBrush="#34D399" BorderThickness="1.5">
+                        <StackPanel VerticalAlignment="Center">
+                          <TextBlock Text="B03" Foreground="White" FontSize="17" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                          <TextBlock Text="Còn trống" Foreground="#6EE7B7" FontSize="12" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                      </Border>
+                      <ContentControl Template="{StaticResource CarView}" Foreground="#F59E0B" Width="50" Height="92" Canvas.Left="363" Canvas.Top="20" Focusable="False"/>
+                      <!-- Lối xe chạy -->
+                      <Rectangle Canvas.Left="22" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="78" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="134" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="190" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="246" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="302" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="358" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="414" Canvas.Top="156" Width="28" Height="3" RadiusX="1.5" RadiusY="1.5" Fill="#3A4967"/>
+                      <ContentControl Template="{StaticResource CarView}" Foreground="#38BDF8" Width="50" Height="92"
+                                      Canvas.Left="172" Canvas.Top="111" RenderTransformOrigin="0.5,0.5" Focusable="False">
+                        <ContentControl.RenderTransform>
+                          <TransformGroup>
+                            <RotateTransform Angle="90"/>
+                            <TranslateTransform x:Name="ArrivingCarMove"/>
+                          </TransformGroup>
+                        </ContentControl.RenderTransform>
+                      </ContentControl>
+                      <!-- Khu xe máy -->
+                      <Rectangle Canvas.Left="19" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="71.5" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="124" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="176.5" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="229" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="281.5" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="334" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="386.5" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <Rectangle Canvas.Left="439" Canvas.Top="196" Width="2" Height="62" Fill="#3A4967"/>
+                      <ContentControl Template="{StaticResource MotorcycleView}" Foreground="#F87171" Width="25" Height="56" Canvas.Left="33.75" Canvas.Top="200" Focusable="False"/>
+                      <ContentControl Template="{StaticResource MotorcycleView}" Foreground="#A5B4FC" Width="25" Height="56" Canvas.Left="86.25" Canvas.Top="200" Focusable="False"/>
+                      <ContentControl Template="{StaticResource MotorcycleView}" Foreground="#34D399" Width="25" Height="56" Canvas.Left="138.75" Canvas.Top="200" Focusable="False"/>
+                      <TextBlock Text="A04" Foreground="#8EA0BA" FontSize="12" Width="52" TextAlignment="Center" Canvas.Left="177.5" Canvas.Top="219"/>
+                      <ContentControl Template="{StaticResource MotorcycleView}" Foreground="#E2E8F0" Width="25" Height="56" Canvas.Left="243.75" Canvas.Top="200" Focusable="False"/>
+                      <ContentControl Template="{StaticResource MotorcycleView}" Foreground="#FBBF24" Width="25" Height="56" Canvas.Left="296.25" Canvas.Top="200" Focusable="False"/>
+                      <TextBlock Text="A07" Foreground="#8EA0BA" FontSize="12" Width="52" TextAlignment="Center" Canvas.Left="335" Canvas.Top="219"/>
+                      <ContentControl Template="{StaticResource MotorcycleView}" Foreground="#6D63F5" Width="25" Height="56" Canvas.Left="401.25" Canvas.Top="200" Focusable="False"/>
+                    </Canvas>
+                </Viewbox>
+            </Grid>
+        </Border>
+
+        <!-- ===================================================== -->
+        <!-- BÊN PHẢI: FORM ĐĂNG NHẬP -->
+        <!-- ===================================================== -->
+        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto" Background="#F5F7FA" Focusable="False">
+            <Border MaxWidth="396" Padding="34,32,34,26" Margin="16,20,16,24"
+                    Background="White" BorderBrush="#E6E9EF" BorderThickness="1" CornerRadius="20"
+                    VerticalAlignment="Center">
+                <Border.Effect>
+                    <DropShadowEffect Color="#0F172A" BlurRadius="32" Direction="270" ShadowDepth="6" Opacity="0.09"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <TextBlock Text="Đăng nhập" Foreground="#101828" FontSize="28" FontWeight="SemiBold"/>
+                    <TextBlock Text="Dùng tài khoản được quản trị viên cấp." Foreground="#667085" FontSize="13" Margin="0,4,0,24"/>
+
+                    <StackPanel x:Name="LoginForm">
+                        <!-- TÊN ĐĂNG NHẬP -->
+                        <TextBlock Text="Tên đăng nhập" Style="{StaticResource LoginLabelStyle}"/>
+                        <Border Style="{StaticResource LoginFieldStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="46"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#7A869A"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <TextBox x:Name="UsernameTextBox" Grid.Column="1" Margin="0,0,12,0"
+                                         Background="Transparent" BorderThickness="0" Padding="0"
+                                         FontSize="15" VerticalContentAlignment="Center" MaxLength="100"
+                                         AutomationProperties.Name="Tên đăng nhập"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- MẬT KHẨU -->
+                        <TextBlock Text="Mật khẩu" Style="{StaticResource LoginLabelStyle}" Margin="0,18,0,7"/>
+                        <Border Style="{StaticResource LoginFieldStyle}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="46"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="62"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#7A869A"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                <PasswordBox x:Name="PasswordInput" Grid.Column="1"
+                                             Background="Transparent" BorderThickness="0" Padding="0"
+                                             FontSize="15" VerticalContentAlignment="Center"
+                                             AutomationProperties.Name="Mật khẩu"/>
+                                <TextBox x:Name="PasswordPlainTextBox" Grid.Column="1" Visibility="Collapsed"
+                                         Background="Transparent" BorderThickness="0" Padding="0"
+                                         FontSize="15" VerticalContentAlignment="Center"
+                                         IsUndoEnabled="False" SpellCheck.IsEnabled="False"
+                                         AutomationProperties.Name="Mật khẩu"/>
+                                <ToggleButton x:Name="RevealPasswordToggle" Grid.Column="2" Content="Hiện"
+                                              Style="{StaticResource RevealToggleStyle}"
+                                              Click="RevealPasswordToggle_Click"
+                                              ToolTip="Hiện hoặc ẩn mật khẩu"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="CapsLockTextBlock" Text="Caps Lock đang bật." Visibility="Collapsed"
+                                   Foreground="#B45309" FontSize="13" Margin="2,8,0,0"/>
+
+                        <CheckBox x:Name="RememberUsernameCheckBox" Content="Nhớ tên đăng nhập" IsChecked="True"
+                                  Foreground="#475467" FontSize="13" VerticalContentAlignment="Center"
+                                  HorizontalAlignment="Left" Margin="1,16,0,0"/>
+                    </StackPanel>
+
+                    <!-- THÔNG BÁO LỖI -->
+                    <Border x:Name="LoginMessageBorder" Visibility="Collapsed"
+                            Background="#FEF2F2" BorderBrush="#FECACA" BorderThickness="1" CornerRadius="10"
+                            Padding="13,10" Margin="0,16,0,0">
+                        <TextBlock x:Name="LoginMessageTextBlock" Text="Tên đăng nhập hoặc mật khẩu không đúng."
+                                   Foreground="#B91C1C" FontSize="13" TextWrapping="Wrap"
+                                   AutomationProperties.LiveSetting="Assertive"/>
+                    </Border>
+
+                    <Button x:Name="LoginButton" Content="Đăng nhập" Height="50" Margin="0,20,0,0" FontSize="15"
+                            IsDefault="True" Style="{StaticResource PrimaryButtonStyle}" Click="LoginButton_Click"/>
+
+                    <!-- TRẠNG THÁI MÁY CHỦ, cập nhật mỗi 5 giây -->
+                    <Border Background="#F5F7FA" CornerRadius="10" Padding="13,10" Margin="0,22,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Ellipse x:Name="ServerStatusDot" Width="9" Height="9" Fill="#94A3B8"
+                                     HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1">
+                                <TextBlock x:Name="ServerStatusTextBlock" Text="Đang kiểm tra máy chủ"
+                                           Foreground="#344054" FontSize="13" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                <TextBlock x:Name="ServerAddressTextBlock" Text="127.0.0.1:8080"
+                                           Foreground="#667085" FontSize="12" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
+    </Grid>
+</Window>

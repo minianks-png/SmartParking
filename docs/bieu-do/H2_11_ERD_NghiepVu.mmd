@@ -1,0 +1,67 @@
+erDiagram
+  direction TB
+  Users ||--o{ LinkedShifts : "làm"
+  LinkedShifts ||--o{ LinkedPaymentDetails : "thu"
+  LinkedShifts ||--o{ LinkedPasses : "bán"
+  Payments ||--o| LinkedPaymentDetails : "bổ sung"
+  LinkedVouchers ||--o{ LinkedPaymentDetails : "giảm"
+  ParkingSlots ||--o{ LinkedReservations : "được giữ"
+  LinkedReservations {
+    INTEGER ID PK
+    TEXT LicensePlate
+    INTEGER VehicleType
+    INTEGER SlotID FK
+    INTEGER Status
+    TEXT CreatedBy
+    TEXT CreatedAt
+    TEXT ExpiresAt
+    INTEGER SessionID FK
+  }
+  LinkedShifts {
+    INTEGER ID PK
+    INTEGER UserID FK
+    INTEGER Status
+    INTEGER OpeningCash
+    INTEGER ExpectedCash
+    INTEGER CountedCash
+    TEXT Note
+    INTEGER ReviewedBy FK
+  }
+  LinkedPaymentDetails {
+    INTEGER PaymentID PK, FK
+    INTEGER OriginalAmount
+    TEXT VoucherCode FK
+    INTEGER PassID FK
+    INTEGER ShiftID FK
+    TEXT Reason
+    TEXT HandledBy
+  }
+  LinkedVouchers {
+    TEXT Code PK
+    TEXT Kind
+    INTEGER Value
+    INTEGER MaxUses
+    INTEGER Used
+    TEXT ExpiresOn
+  }
+  LinkedPasses {
+    INTEGER ID PK
+    TEXT LicensePlate
+    TEXT StartDate
+    TEXT EndDate
+    INTEGER Price
+    INTEGER ShiftID FK
+  }
+  Payments {
+    INTEGER ID PK
+    TEXT Amount
+    INTEGER Status
+  }
+  Users {
+    INTEGER ID PK
+    TEXT Username
+  }
+  ParkingSlots {
+    INTEGER ID PK
+    TEXT SlotNumber
+  }

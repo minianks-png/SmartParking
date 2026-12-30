@@ -1,0 +1,258 @@
+<UserControl x:Class="SmartParking.DesktopApp.CheckOutPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto"
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="36,30"
+                    MaxWidth="900"
+                    HorizontalAlignment="Left">
+            <!-- HEADER -->
+            <TextBlock Text="Xe ra bãi"
+                       Style="{StaticResource PageTitleStyle}"/>
+            <TextBlock Text="Tìm phương tiện đang gửi và hoàn tất lượt gửi xe."
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       FontSize="13"
+                       Margin="0,2,0,24"/>
+            <!-- MAIN CARD -->
+            <Border Style="{StaticResource CardStyle}"
+                    Width="820"
+                    HorizontalAlignment="Left"
+                    Padding="24">
+                <StackPanel>
+                    <!-- SEARCH LABEL -->
+                    <TextBlock Text="Biển số xe"
+                               FontSize="12.5"
+                               FontWeight="SemiBold"
+                               Foreground="#475467"
+                               Margin="0,0,0,8"/>
+                    <!-- ================================================= -->
+                    <!-- SEARCH -->
+                    <!-- ================================================= -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="182"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- SEARCH INPUT -->
+                        <Border Grid.Column="0"
+                                Height="48"
+                                Background="White"
+                                BorderBrush="#D0D5DD"
+                                BorderThickness="1"
+                                CornerRadius="12">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="46"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- SEARCH ICON -->
+                                <TextBlock Grid.Column="0"
+                                           Text="&#xE721;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="15"
+                                           Foreground="#98A2B3"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                                <!-- LICENSE INPUT -->
+                                <TextBox x:Name="PlateBox"
+                                         Grid.Column="1"
+                                         Height="44"
+                                         Background="Transparent"
+                                         BorderThickness="0"
+                                         Padding="0"
+                                         FontSize="18"
+ FontWeight="SemiBold"
+ CharacterCasing="Upper"
+                                         Foreground="#111827"
+                                         VerticalContentAlignment="Center"
+                                         Margin="0,0,14,0" Text="{Binding LicensePlate, UpdateSourceTrigger=PropertyChanged}"/>
+                            </Grid>
+                        </Border>
+                        <!-- SEARCH BUTTON -->
+                        <Button Grid.Column="1"
+                                Height="48"
+                                Margin="12,0,0,0"
+                                Style="{StaticResource PrimaryButtonStyle}" Command="{Binding Search}" IsDefault="{Binding IsVisible, RelativeSource={RelativeSource Self}}">
+                            <Grid>
+                                <StackPanel Orientation="Horizontal"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center">
+                                    <TextBlock Text="&#xE721;"
+                                               FontFamily="Segoe MDL2 Assets"
+                                               FontSize="14"
+                                               Foreground="White"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Text="Tìm phương tiện"
+                                               Margin="8,0,0,0"
+                                               FontSize="12.5"
+                                               FontWeight="SemiBold"
+                                               Foreground="White"
+                                               VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                    </Grid>
+                    <!-- MESSAGE -->
+                    <TextBlock
+                               FontSize="12.5"
+                               TextWrapping="Wrap"
+                               Margin="0,14,0,0" Text="{Binding Message}">
+<TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Foreground" Value="#B91C1C"/><Style.Triggers><DataTrigger Binding="{Binding IsSuccess}" Value="True"><Setter Property="Foreground" Value="#15803D"/></DataTrigger></Style.Triggers></Style></TextBlock.Style>
+</TextBlock>
+                    <!-- EMPTY -->
+                    <Border
+                            Background="#F8FAFC"
+                            BorderBrush="#E4E7EC"
+                            BorderThickness="1"
+                            CornerRadius="12"
+                            Padding="26"
+                            Margin="0,22,0,0" Visibility="{Binding HasNoVehicle, Converter={StaticResource Show}}">
+                        <StackPanel HorizontalAlignment="Center">
+                            <Border Width="42"
+                                    Height="42"
+                                    CornerRadius="12"
+                                    Background="#EEF2FF">
+                                <TextBlock Text="&#xE721;"
+                                           FontFamily="Segoe MDL2 Assets"
+                                           FontSize="16"
+                                           Foreground="#6366F1"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock Text="Tìm phương tiện đang gửi"
+                                       Foreground="#475467"
+                                       FontSize="12.5"
+                                       FontWeight="SemiBold"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,11,0,0"/>
+                            <TextBlock Text="Nhập biển số và bấm Tìm phương tiện để tra cứu."
+                                       Foreground="#98A2B3"
+                                       FontSize="11"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <!-- RESULT -->
+                    <Grid
+                          Margin="0,22,0,0" Visibility="{Binding HasVehicle, Converter={StaticResource Show}}">
+                        <StackPanel>
+                            <Border Background="#F8FAFC"
+                                    BorderBrush="#E4E7EC"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    Padding="18">
+                                <StackPanel>
+                                    <!-- PLATE -->
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Biển số"
+                                                   FontSize="11.5"
+                                                   Foreground="#98A2B3"/>
+                                        <TextBlock
+                                                   Grid.Column="1"
+                                                   FontSize="13"
+                                                   FontWeight="Bold"
+                                                   Foreground="#111827" Text="{Binding Vehicle.LicensePlate}"/>
+                                    </Grid>
+                                    <!-- VEHICLE TYPE -->
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Loại xe"
+                                                   FontSize="11.5"
+                                                   Foreground="#98A2B3"/>
+                                        <TextBlock
+                                                   Grid.Column="1"
+                                                   FontSize="12.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#344054" Text="{Binding TypeText}"/>
+                                    </Grid>
+                                    <!-- SLOT -->
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Vị trí"
+                                                   FontSize="11.5"
+                                                   Foreground="#98A2B3"/>
+                                        <TextBlock
+                                                   Grid.Column="1"
+                                                   FontSize="12.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#344054" Text="{Binding Vehicle.Slot}"/>
+                                    </Grid>
+                                    <!-- ENTRY -->
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Thời gian vào"
+                                                   FontSize="11.5"
+                                                   Foreground="#98A2B3"/>
+                                        <TextBlock
+                                                   Grid.Column="1"
+                                                   FontSize="12.5"
+                                                   Foreground="#344054" Text="{Binding EntryText}"/>
+                                    </Grid>
+                                    <!-- EXIT -->
+                                    <Grid Margin="0,0,0,14">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Thời gian ra"
+                                                   FontSize="11.5"
+                                                   Foreground="#98A2B3"/>
+                                        <TextBlock
+                                                   Grid.Column="1"
+                                                   FontSize="12.5"
+                                                   Foreground="#344054" Text="{Binding ExitText}"/>
+                                    </Grid>
+                                    <!-- FEE -->
+                                    <Border Height="1"
+                                            Background="#E4E7EC"
+                                            Margin="0,1,0,14"/>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="150"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="Phí gửi xe"
+                                                   FontSize="11.5"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="#667085"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock
+                                                   Grid.Column="1"
+                                                   Foreground="#15803D"
+                                                   FontSize="18"
+                                                   FontWeight="SemiBold"
+                                                   VerticalAlignment="Center" Text="{Binding FeeText}"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <!-- CONFIRM CHECKOUT -->
+                            <Button Height="48"
+                                    Margin="0,18,0,0"
+                                    Content="Xác nhận xe ra"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Command="{Binding Confirm}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+
+</UserControl>

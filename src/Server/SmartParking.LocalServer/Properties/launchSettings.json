@@ -1,0 +1,7 @@
+{
+  "profiles": {
+    "Linked server (may nay)": { "commandName": "Project" },
+    "Linked server (mang LAN)": { "commandName": "Project", "commandLineArgs": "--lan" },
+    "Kiem tra ket noi": { "commandName": "Project", "commandLineArgs": "check" }
+  }
+}

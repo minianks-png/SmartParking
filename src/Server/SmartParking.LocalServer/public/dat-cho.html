@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Đặt chỗ trước - SmartParking</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/driver.css">
+</head>
+<body>
+<header><b>P</b>SmartParking</header>
+<main>
+  <form id="reserve" hidden>
+    <h1>Đặt chỗ trước</h1>
+    <p class="soft">Chọn loại xe và nhập biển số. Bãi giữ một ô cho bạn trong vài phút, đến cổng là vào thẳng.</p>
+    <fieldset class="choice"><legend>Loại xe</legend>
+      <label><input type="radio" name="kind" value="Motorcycle" checked><span>Xe máy</span></label>
+      <label><input type="radio" name="kind" value="Car"><span>Ô tô</span></label></fieldset>
+    <label class="field">Biển số<input name="plate" required minlength="3" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="29B1-12345"></label>
+    <p id="error" class="field-error" role="alert"></p>
+    <button class="primary wide">Giữ chỗ cho tôi</button>
+  </form>
+  <div id="view" aria-live="polite"></div>
+</main>
+<script type="module" src="/js/driver/reserve.js"></script>
+</body>
+</html>

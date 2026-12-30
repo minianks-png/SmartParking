@@ -1,0 +1,10 @@
+# Lưu bằng LF, riêng file chạy trên Windows luôn dùng CRLF
+* text=auto
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.ico binary
+*.png binary
+*.docx binary
+*.woff2 binary
+*.sqlite3 binary

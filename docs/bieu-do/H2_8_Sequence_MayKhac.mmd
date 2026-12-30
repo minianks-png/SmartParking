@@ -1,0 +1,17 @@
+sequenceDiagram
+  participant A as DesktopApp (máy khác)
+  participant R as REST API
+  participant D as SQLite trên server
+  participant M as MQTT Broker
+  A->>R: GET /api/sync (kèm mã kết nối)
+  R->>D: Đọc dữ liệu
+  R-->>A: Dữ liệu, không có mã băm mật khẩu
+  A->>A: Ghi vào bản sao SQLite
+  A->>R: POST /api/auth/login
+  R-->>A: Phiên đăng nhập
+  A->>R: POST /api/parking/entry
+  R->>D: Transaction cấp ô
+  R-->>A: Vị trí đỗ
+  R->>M: system/data/changed
+  M-->>A: Thông báo cho mọi máy
+  A->>R: GET /api/sync

@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/1. Device/">
+    <Project Path="src/Device/SmartParking.GateClient/SmartParking.GateClient.csproj" />
+    <Project Path="src/Device/SmartParking.IotSimulator/SmartParking.IotSimulator.csproj" />
+  </Folder>
+  <Folder Name="/2. Server/">
+    <Project Path="src/Server/SmartParking.LocalServer/SmartParking.LocalServer.csproj" />
+  </Folder>
+  <Folder Name="/3. App/">
+    <Project Path="src/App/SmartParking.DesktopApp/SmartParking.DesktopApp.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="src/Shared/SmartParking.Application/SmartParking.Application.csproj" />
+    <Project Path="src/Shared/SmartParking.Client/SmartParking.Client.csproj" />
+    <Project Path="src/Shared/SmartParking.Domain/SmartParking.Domain.csproj" />
+    <Project Path="src/Shared/SmartParking.Infrastructure/SmartParking.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Tests/">
+    <Project Path="tests/SmartParking.Tests/SmartParking.Tests.csproj" />
+  </Folder>
+</Solution>

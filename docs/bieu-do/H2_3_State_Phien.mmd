@@ -1,0 +1,16 @@
+stateDiagram-v2
+  state "Đang gửi (Active)" as A
+  state "Đã ra bãi (Completed)" as C {
+    direction LR
+    state "Chờ thanh toán (Pending)" as P
+    state "Đã thanh toán (Paid)" as D
+    [*] --> P
+    state "Đã hủy (Cancelled)" as H
+    P --> D: Thu tiền trong ca
+    P --> H: Quản trị viên hủy, có lý do
+    P --> P: Áp voucher, miễn giảm
+    [*] --> D: Vé tháng, phí 0 đồng
+  }
+  [*] --> A: Yêu cầu vào được chấp nhận
+  A --> C: Yêu cầu ra được chấp nhận
+  C --> [*]

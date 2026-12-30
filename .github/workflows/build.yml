@@ -1,0 +1,24 @@
+name: Build và kiểm thử
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Build toàn bộ
+        run: dotnet build SmartParking.slnx -c Release
+      - name: Kiểm thử hệ thống
+        run: dotnet run --project tests/SmartParking.Tests/SmartParking.Tests.csproj
+      - name: Kiểm thử hình bãi xe trên web
+        run: node tests/lot-scene.test.mjs

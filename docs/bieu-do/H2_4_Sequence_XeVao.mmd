@@ -1,0 +1,16 @@
+sequenceDiagram
+  participant I as IoT Simulator
+  participant M as MQTT Broker
+  participant S as Nghiệp vụ
+  participant D as SQLite
+  participant A as DesktopApp
+  I->>M: gate/entry/request
+  M->>S: Chuyển request
+  S->>D: BEGIN IMMEDIATE
+  S->>D: Kiểm tra xe, chọn ô, tạo phiên
+  S->>D: Lưu kết quả, COMMIT
+  S->>M: gate/entry/result
+  M-->>I: result cùng requestId
+  S->>M: system/data/changed
+  M-->>A: Thông báo dữ liệu đổi
+  A->>D: Đọc lại sơ đồ bãi xe

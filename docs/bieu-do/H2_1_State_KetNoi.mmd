@@ -1,0 +1,12 @@
+stateDiagram-v2
+  state "Ngắt kết nối" as N
+  state "Đang kết nối" as K
+  state "Sẵn sàng" as S
+  state "Chờ kết quả" as C
+  [*] --> N
+  N --> K: Thử lại sau mỗi 5 giây
+  K --> N: Lỗi hoặc sai mã
+  K --> S: Đã đăng ký topic result
+  S --> C: Gửi request
+  C --> S: Nhận result hoặc quá 10 giây
+  S --> N: Mất mạng

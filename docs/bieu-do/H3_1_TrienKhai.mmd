@@ -1,0 +1,18 @@
+flowchart LR
+  subgraph PC2["Máy khác: 3_MAY_KHAC_KET_NOI.bat"]
+    A2["DesktopApp"]
+    I2["IoT Simulator"]
+    C2[("Bản sao SQLite")]
+    A2 <--> C2
+  end
+  subgraph PC3["Điện thoại, máy tính"]
+    W["Trình duyệt web"]
+  end
+  subgraph PC1["Máy server: 2_MAY_CHU_LAN.bat"]
+    S["SmartParking.LocalServer<br/>HTTP 8080, MQTT 1883"]
+    D[("shared.sqlite3")]
+    S <--> D
+  end
+  A2 <-->|"REST + MQTT"| S
+  I2 <-->|"MQTT"| S
+  W <-->|"HTTP"| S

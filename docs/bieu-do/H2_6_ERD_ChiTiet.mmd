@@ -1,0 +1,81 @@
+erDiagram
+  direction LR
+  ParkingAreas ||--o{ ParkingSlots : "gồm"
+  ParkingSlots ||--o{ ParkingSessions : "chứa"
+  Vehicles ||--o{ ParkingSessions : "có"
+  ParkingSessions ||--o| Payments : "sinh"
+  ParkingSlots ||--o| LinkedSensors : "được đo bởi"
+  Users ||--o{ LinkedLogins : "đăng nhập"
+  ParkingAreas {
+    INTEGER ID PK
+    TEXT AreaName
+    TEXT Description
+    INTEGER IsActive
+  }
+  ParkingSlots {
+    INTEGER ID PK
+    TEXT SlotNumber UK
+    INTEGER Status
+    INTEGER ParkingAreaID FK
+    INTEGER VehicleType
+  }
+  Vehicles {
+    INTEGER ID PK
+    TEXT LicensePlate UK
+    INTEGER VehicleType
+  }
+  ParkingSessions {
+    INTEGER ID PK
+    INTEGER VehicleID FK
+    INTEGER ParkingSlotID FK
+    TEXT EntryTime
+    TEXT ExitTime
+    TEXT Fee
+    INTEGER Status
+  }
+  Payments {
+    INTEGER ID PK
+    INTEGER ParkingSessionID FK, UK
+    TEXT Amount
+    TEXT PaymentTime
+    INTEGER Status
+  }
+  LinkedSensors {
+    TEXT SlotNumber PK, FK
+    INTEGER Occupied
+    TEXT UpdatedAt
+  }
+  Users {
+    INTEGER ID PK
+    TEXT Username UK
+    TEXT PasswordHash
+    TEXT FullName
+    INTEGER Role
+    INTEGER IsActive
+  }
+  LinkedRequests {
+    TEXT Direction PK
+    TEXT RequestID PK
+    TEXT Body
+    TEXT Result
+    TEXT CreatedAt
+  }
+  LinkedEvents {
+    INTEGER ID PK
+    TEXT Kind
+    TEXT Topic
+    TEXT Detail
+    TEXT CreatedAt
+  }
+
+  LinkedLogins {
+    TEXT TokenHash PK
+    INTEGER UserID FK
+    TEXT ExpiresAt
+  }
+  LinkedPricing {
+    INTEGER VehicleType PK
+    INTEGER DayFee
+    INTEGER OvernightFee
+    INTEGER MinOvernightHours
+  }

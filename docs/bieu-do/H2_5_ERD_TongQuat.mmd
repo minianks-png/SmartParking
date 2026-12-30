@@ -1,0 +1,10 @@
+erDiagram
+  direction LR
+  ParkingAreas ||--o{ ParkingSlots : "gồm"
+  ParkingSlots ||--o{ ParkingSessions : "chứa"
+  Vehicles ||--o{ ParkingSessions : "có"
+  ParkingSessions ||--o| Payments : "sinh"
+  ParkingSlots ||--o| LinkedSensors : "được đo bởi"
+  Users
+  LinkedRequests
+  LinkedEvents

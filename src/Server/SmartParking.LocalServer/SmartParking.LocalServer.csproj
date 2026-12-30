@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <!-- Server local viết hoàn toàn bằng C#: HTTP (Kestrel) + MQTT broker + SQLite. Không cần Python. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>SmartParking.LocalServer</RootNamespace>
+    <ApplicationIcon>..\..\Shared\SmartParking.Ui\Icons\Server.ico</ApplicationIcon>
+    <EnableDefaultContentItems>false</EnableDefaultContentItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared\SmartParking.Domain\SmartParking.Domain.csproj" />
+    <ProjectReference Include="..\..\Shared\SmartParking.Application\SmartParking.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Cùng phiên bản với EF Core Sqlite mà DesktopApp đang dùng. -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.9" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="2.1.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Database\*.sql;public\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

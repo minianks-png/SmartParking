@@ -1,0 +1,21 @@
+flowchart TD
+  A((" ")) --> B["Nhận request<br/>(MQTT hoặc REST)"]
+  B --> C{"Đã xử lý<br/>requestId?"}
+  C -->|"Rồi"| D["Lấy kết quả<br/>đã lưu"]
+  C -->|"Chưa"| E{"Dữ liệu<br/>hợp lệ?"}
+  E -->|"Không"| X["Từ chối<br/>kèm lý do"]
+  E -->|"Có"| F{"Vào<br/>hay ra?"}
+  F -->|"Vào"| G{"Còn ô, xe<br/>chưa gửi?"}
+  F -->|"Ra"| H{"Có phiên<br/>đang gửi?"}
+  G -->|"Không"| X
+  H -->|"Không"| X
+  G -->|"Có"| I["Cấp ô,<br/>mở phiên"]
+  H -->|"Có"| J["Đóng phiên, tính phí,<br/>tạo hóa đơn"]
+  I --> K["Lưu kết quả, commit"]
+  J --> K
+  X --> K
+  K --> L["Trả result; nếu thành công,<br/>phát data/changed"]
+  D --> L
+  L --> Z(((" ")))
+  style A fill:#222,stroke:#222
+  style Z fill:#222,stroke:#222

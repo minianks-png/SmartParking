@@ -1,0 +1,17 @@
+flowchart TB
+  subgraph DV["Tầng Device"]
+    I["IoT Simulator (WPF)"]
+  end
+  subgraph SV["Tầng Server: SmartParking.LocalServer (C#)"]
+    direction LR
+    M["MQTT Broker<br/>cổng 1883"] <--> S["Nghiệp vụ<br/>gửi xe"]
+    S <--> R["REST API + web<br/>cổng 8080"]
+    S <--> D[("SQLite")]
+  end
+  subgraph AP["Tầng App"]
+    direction LR
+    A["DesktopApp (WPF)"]
+    W["Web Dashboard"]
+  end
+  DV <-->|"MQTT: request / result"| SV
+  SV <-->|"REST; MQTT: data/changed"| AP

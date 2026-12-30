@@ -1,0 +1,33 @@
+flowchart LR
+  T["Thiết bị IoT"]
+  X["Tài xế"]
+  N["Nhân viên"]
+  Q["Quản trị viên"]
+  subgraph HT["Hệ thống SmartParking"]
+    U2(["Báo trạng thái ô đỗ"])
+    U1(["Gửi xe vào / ra"])
+    U8(["Đặt chỗ trước"])
+    U9(["Xem vé điện tử, báo lấy xe"])
+    U4(["Xem sơ đồ, lịch sử, doanh thu"])
+    U5(["Thu tiền, áp voucher"])
+    U10(["Mở ca, chốt ca"])
+    U11(["Bán vé tháng"])
+    U12(["Duyệt ca"])
+    U13(["Miễn giảm, hủy hóa đơn"])
+    U14(["Chặn xe, voucher, bảng giá"])
+    U7(["Quản lý tài khoản"])
+  end
+  T --- U2
+  T --- U1
+  X --- U8
+  X --- U9
+  N --- U1
+  N --- U8
+  N --- U4
+  N --- U5
+  N --- U10
+  N --- U11
+  Q --- U12
+  Q --- U13
+  Q --- U14
+  Q --- U7

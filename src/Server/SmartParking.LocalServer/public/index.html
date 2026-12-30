@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartParking</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="layout">
+<header class="sidebar">
+  <a class="brand" href="#bai-xe"><b>P</b>SmartParking</a>
+  <nav aria-label="Các trang">
+    <a href="#bai-xe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4h7a5 5 0 0 1 0 10H4M15 20h5"/></svg>Tổng quan</a>
+    <a href="#lich-su"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg>Lịch sử gửi xe</a>
+    <a href="#thanh-toan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>Thanh toán<b id="pendingBadge" hidden></b></a>
+    <a href="#ca-lam"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>Ca làm việc<b id="shiftBadge" hidden></b></a>
+    <a href="#khach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-4 3-6 6.500-6s5.900 2 6.500 6M16 5a3.500 3.500 0 0 1 0 6.500M18 14.500c2 .8 3.200 2.600 3.500 5.500"/></svg>Khách hàng</a>
+    <a href="#kiem-thu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Kiểm thử tải</a>
+    <a href="#ket-noi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="m7.3 11 9.4-4M7.3 13l9.4 4"/></svg>Kết nối &amp; MQTT</a>
+    <a href="#huong-dan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-.5 8 1 2-1.5 5-2 8-1v14c-3-1-6-.5-8 1-2-1.5-5-2-8-1zM12 6v14"/></svg>Hướng dẫn</a>
+  </nav>
+  <div class="account" id="account"></div>
+  <p class="server-state" id="serverState" data-state="wait">Đang kết nối</p>
+</header>
+
+
+<main>
+  <div id="alert" class="alert" role="alert" hidden><p id="alertText"></p><button type="button" id="alertClose">Đã hiểu</button></div>
+  <form id="keyGate" class="key-gate card" hidden>
+    <h1>Nhập mã kết nối</h1>
+    <p>Mã nằm trên cửa sổ “SmartParking Server” của máy chủ, hoặc trong trang Kết nối khi mở trên máy chủ.</p>
+    <div class="row"><input id="key" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Mã kết nối" required><button class="primary">Kết nối</button></div>
+    <p id="keyError" class="field-error" role="alert"></p>
+  </form>
+
+  <section id="bai-xe" class="page" hidden>
+    <h1>Tổng quan</h1>
+    <div class="metrics">
+      <div class="metric card free-m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><div><p>Ô trống</p><strong id="mFree">–</strong></div></div>
+      <div class="metric card busy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3l2-6h12l2 6v3zM4 13h16M7 16v3M17 16v3"/></svg><div><p>Đang gửi xe</p><strong id="mBusy">–</strong></div></div>
+      <div class="metric card wait"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><div><p>Chờ thanh toán</p><strong id="mWait">–</strong></div></div>
+      <div class="metric card "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><div><p>Doanh thu đã thu</p><strong id="mRevenue">–</strong></div></div>
+    </div>
+    <div class="lot-layout">
+      <div class="lot card">
+        <div class="lot-head" aria-live="polite"><h2>Sơ đồ bãi xe</h2>
+          <div class="choice compact mode" role="group" aria-label="Chế độ xem"><label><input type="radio" name="lotMode" value="live" checked><span>Trực tiếp</span></label><label><input type="radio" name="lotMode" value="replay"><span>Xem lại</span></label></div>
+          <p class="free"><strong id="freeMoto">–</strong>trống cho xe máy</p>
+          <p class="free"><strong id="freeCar">–</strong>trống cho ô tô</p></div>
+        <div class="lot-stage"><canvas id="lotCanvas" width="1100" height="560" aria-hidden="true"></canvas><canvas id="replayCanvas" width="1100" height="560" aria-hidden="true" hidden></canvas><div id="bays" class="bays"></div></div>
+        <div id="replayBar" class="replay" hidden>
+          <div class="replay-top"><p id="replayMessage" role="status"></p><strong id="replayClock"></strong></div>
+          <div class="track"><div id="replayMarks" class="marks" aria-hidden="true"></div><input id="replaySeek" type="range" min="0" max="1000" value="0" aria-label="Thời điểm trong ngày"></div>
+          <div class="replay-tools">
+            <button id="replayPlay" class="primary">Phát</button>
+            <div class="choice compact" role="group" aria-label="Tốc độ"><label><input type="radio" name="replaySpeed" value="1" checked><span>1×</span></label><label><input type="radio" name="replaySpeed" value="4"><span>4×</span></label><label><input type="radio" name="replaySpeed" value="10"><span>10×</span></label></div>
+            <label>Ngày <select id="replayDay"></select></label>
+            <p class="legend"><i class="entry"></i>Xe vào <i class="exit"></i>Xe ra <i class="no"></i>Bị từ chối <i class="sensor"></i>Cảm biến</p>
+          </div>
+        </div>
+        <div class="lot-bar" id="liveBar">
+          <p id="lotMessage" role="status">Chọn một ô để xem chi tiết hoặc nhập biển số để cho xe vào.</p>
+          <label>Tốc độ <select id="lotSpeed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+          <button id="lotSkip">Bỏ qua chuyển động</button>
+        </div>
+      </div>
+      <aside class="booth">
+        <form id="entryForm" class="card">
+          <h2>Cho xe vào</h2>
+          <label class="plate-field">Biển số<input name="plate" class="plate-input" required maxlength="24" autocomplete="off" spellcheck="false" placeholder="29B1-12345"></label>
+          <fieldset class="choice"><legend>Loại xe</legend>
+            <label><input type="radio" name="kind" value="Motorcycle" checked><span>Xe máy</span></label>
+            <label><input type="radio" name="kind" value="Car"><span>Ô tô</span></label>
+          </fieldset>
+          <button class="primary wide">Cho xe vào</button>
+        </form>
+        <div id="ticket" class="ticket card" hidden></div>
+        <form id="exitForm" class="card">
+          <h2>Cho xe ra</h2>
+          <label class="plate-field">Biển số<input name="plate" class="plate-input" list="parkedPlates" required maxlength="24" autocomplete="off" spellcheck="false" placeholder="Chọn xe đang gửi"></label>
+          <datalist id="parkedPlates"></datalist>
+          <button class="wide">Cho xe ra</button>
+        </form>
+        <label class="via"><input type="checkbox" id="viaMqtt" checked> Gửi qua MQTT như thiết bị ở cổng</label>
+      </aside>
+    </div>
+    <div class="card after-lot"><h2>Vừa qua cổng</h2><ol id="recent" class="recent"></ol></div>
+  </section>
+
+  <section id="lich-su" class="page" hidden>
+    <div class="page-head"><h1>Lịch sử gửi xe</h1>
+      <div class="filters"><input id="historySearch" type="search" placeholder="Tìm biển số hoặc ô" aria-label="Tìm biển số hoặc ô">
+        <button id="exportExcel">Xuất Excel</button>
+        <div class="choice compact" role="group" aria-label="Lọc"><label><input type="radio" name="hf" value="" checked><span>Tất cả</span></label><label><input type="radio" name="hf" value="Active"><span>Đang gửi</span></label><label><input type="radio" name="hf" value="Completed"><span>Đã ra</span></label></div></div></div>
+    <div class="card"><div id="historyTable"></div></div>
+  </section>
+
+  <section id="thanh-toan" class="page" hidden>
+    <h1>Thanh toán</h1>
+    <div class="money-layout">
+      <div><div class="card"><h2>Chờ thu tiền</h2><div id="pendingList"></div></div><div class="card"><h2>Đã xử lý</h2><div id="paidTable"></div></div></div>
+      <aside class="stack"><div class="card"><h2>Doanh thu 7 ngày</h2><div id="revenueChart"></div></div><div class="card"><h2>Voucher</h2><div id="voucherBox"></div></div><div class="card"><h2>Bảng giá</h2><div id="priceEditor"></div></div></aside>
+    </div>
+  </section>
+
+  <section id="ca-lam" class="page" hidden><h1>Ca làm việc</h1><div id="shiftBody"></div></section>
+  <section id="khach" class="page" hidden><h1>Khách hàng</h1><div id="customerBody"></div></section>
+
+  <section id="kiem-thu" class="page" hidden>
+    <h1>Kiểm thử tải</h1>
+    <p class="intro">Cho nhiều xe tranh ô cùng lúc và xem server xử lý. Mỗi lượt chạy trên broker và database tạm, nên dữ liệu thật của bãi không thay đổi.</p>
+    <form id="labForm" class="card lab-form">
+      <fieldset class="scenarios"><legend>Kịch bản</legend>
+        <label><input type="radio" name="scenario" value="rush" checked><span><b>Giờ cao điểm</b>Tất cả xe tới cổng cùng lúc, bãi chỉ có 8 ô</span></label>
+        <label><input type="radio" name="scenario" value="duplicate"><span><b>Gửi trùng</b>Một xe, cùng một mã yêu cầu bị gửi nhiều lần</span></label>
+        <label><input type="radio" name="scenario" value="sensor"><span><b>Cảm biến treo</b>Ô B02 báo có vật cản rồi im lặng 5 phút</span></label>
+        <label><input type="radio" name="scenario" value="reconnect"><span><b>Rớt mạng giữa chừng</b>Thiết bị mất kết nối ngay sau khi gửi rồi gửi lại</span></label>
+      </fieldset>
+      <div class="lab-run"><label>Số yêu cầu <output id="labCount">30</output><input type="range" name="cars" min="8" max="60" value="30" step="2"></label><button class="primary">Chạy kiểm thử</button></div>
+    </form>
+    <div id="labResult" hidden>
+      <div class="lab-layout">
+        <div class="lot card"><div class="lot-head"><h2 id="labTitle"></h2><button id="labAgain" type="button">Xem lại chuyển động</button></div>
+          <div class="lot-stage"><canvas id="labCanvas" width="1100" height="560" aria-hidden="true"></canvas></div><div class="lot-bar"><p id="labMessage" role="status"></p></div></div>
+        <aside class="card lab-side"><p id="labVerdict" class="verdict"></p><ul id="labChecks" class="checks"></ul><dl id="labNumbers"></dl></aside>
+      </div>
+      <div class="card after-lot"><h2>Từng yêu cầu, theo thứ tự server trả lời</h2><ol id="labShots" class="shots"></ol></div>
+    </div>
+  </section>
+
+  <section id="ket-noi" class="page" hidden>
+    <h1>Kết nối &amp; MQTT</h1>
+    <div id="diagram" class="diagram card"></div>
+    <div class="connect-layout">
+      <div class="stack"><div class="card"><h2>Theo dấu lượt xe gần nhất</h2><ol id="trace" class="trace"></ol></div>
+      <div class="card"><h2>Thiết bị đang kết nối</h2><div id="clientTable"></div></div></div>
+      <aside id="lanCard" class="lan card"></aside>
+    </div>
+    <details class="card" style="margin-top:20px"><summary>Bản tin MQTT gần đây</summary><input id="mqttSearch" type="search" placeholder="Lọc theo topic hoặc thiết bị" aria-label="Lọc bản tin"><div id="mqttTable"></div></details>
+  </section>
+
+  <section id="huong-dan" class="page guide" hidden>
+    <h1>Cách chạy và cách hoạt động</h1>
+        <div class="ways">
+      <article class="card"><h3>Một máy</h3><p>Mở <code>1_CHAY_TREN_MAY_NAY.bat</code>. Server, DesktopApp, IoT Simulator và trang này cùng mở.</p></article>
+      <article class="card"><h3>Máy chủ cho nhiều máy</h3><p>Mở <code>2_MAY_CHU_LAN.bat</code>. Bấm Yes khi Windows hỏi quyền mở tường lửa. Giữ cửa sổ “SmartParking Server” luôn mở.</p></article>
+      <article class="card"><h3>Máy khác</h3><p>Cùng mạng với máy chủ, mở <code>3_MAY_KHAC_KET_NOI.bat</code> rồi nhập địa chỉ và mã. Điện thoại chỉ cần mở địa chỉ máy chủ bằng trình duyệt.</p></article>
+    </div>
+    <div class="guide-row"><div class="card"><h2>Một lượt gửi xe diễn ra thế nào</h2>
+    <ol class="steps">
+      <li><h3>Cổng gửi yêu cầu</h3><p>IoT Simulator gửi biển số, loại xe và một mã yêu cầu riêng qua MQTT. DesktopApp và trang web gửi qua REST API.</p></li>
+      <li><h3>Server kiểm tra và cấp ô</h3><p>Server chọn ô trống đúng loại xe rồi lưu trong một giao dịch. Yêu cầu gửi lặp nhận lại kết quả cũ, nên không có hai xe cùng một ô.</p></li>
+      <li><h3>Cổng nhận kết quả</h3><p>Kết quả mang đúng mã yêu cầu. Được chấp nhận thì barrier mở, bị từ chối thì kèm lý do.</p></li>
+      <li><h3>Mọi máy cập nhật</h3><p>Server phát thông báo “dữ liệu thay đổi”. DesktopApp trên các máy tải lại dữ liệu, trang web tự làm mới mỗi giây.</p></li>
+      <li><h3>Xe ra và thu tiền</h3><p>Server tính phí, tạo hóa đơn chờ. Nhân viên thu tiền rồi xác nhận, doanh thu được cộng vào ngày hôm đó.</p></li>
+    </ol>
+    </div><div class="card"><h2>Bảng giá</h2><table><thead><tr><th>Loại xe</th><th>Ra trong ngày</th><th>Mỗi đêm</th></tr></thead><tbody id="guidePrices"></tbody></table><p id="guidePriceNote" class="empty"></p></div></div>
+  </section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="loginDialog"><form id="loginForm"><h2>Đăng nhập</h2><p>Dùng tài khoản DesktopApp. Server ghi lại ai đã thực hiện thao tác.</p>
+  <label>Tên đăng nhập<input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+  <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+  <p id="loginError" class="field-error" role="alert"></p>
+  <div class="row"><button type="button" id="loginCancel">Hủy</button><button class="primary" id="loginSubmit">Đăng nhập</button></div></form></dialog>
+<dialog id="confirm"><form method="dialog"><h2 id="confirmTitle"></h2><p id="confirmText"></p><div class="row"><button value="no">Quay lại</button><button value="yes" class="primary" id="confirmYes"></button></div></form></dialog>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

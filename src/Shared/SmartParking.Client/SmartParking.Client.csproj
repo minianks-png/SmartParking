@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Phần của DesktopApp không phụ thuộc WPF: gọi server và ViewModel. Tách riêng để kiểm thử tự động được. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
+    <ProjectReference Include="..\SmartParking.Domain\SmartParking.Domain.csproj" />
+    <ProjectReference Include="..\SmartParking.Infrastructure\SmartParking.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

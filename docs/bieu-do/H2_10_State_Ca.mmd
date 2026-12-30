@@ -1,0 +1,12 @@
+stateDiagram-v2
+  state "Đang mở" as O
+  state "Chờ duyệt" as W
+  state "Cần làm rõ" as Q
+  state "Đã duyệt" as A
+  [*] --> O: Nhập tiền đầu ca
+  O --> O: Thu hóa đơn, bán vé tháng
+  O --> W: Nhập tiền đếm được, lệch thì phải giải trình
+  W --> A: Quản trị viên khác duyệt
+  W --> Q: Yêu cầu làm rõ, có lý do
+  Q --> A: Duyệt sau khi làm rõ
+  A --> [*]
